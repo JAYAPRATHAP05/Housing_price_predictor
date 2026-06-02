@@ -1,0 +1,12 @@
+services:
+  housing-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: housing-api:latest
+    container_name: housing-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    restart: unless-stopped
